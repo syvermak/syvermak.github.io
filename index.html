@@ -194,7 +194,7 @@ footer{background:var(--tua);color:#dfe6fb;padding-block:32px;font-size:15px}
     <dl>
       <div><dt>Alamat</dt><dd>Jl. Kp. Peusar RT 01/RW 01, Binong, Kec. Curug, Kab. Tangerang 15810</dd></div>
       <div><dt>Jam buka</dt><dd>08.00 sampai 22.00</dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/6281290307569">0812-9030-7569</a></dd></div>
+      <div><dt>WhatsApp</dt><dd><a id="wa" href="https://wa.me/6281290307569?text=Halo%20S%26Y%20Vermak%2C%20saya%20lihat%20dari%20website.%20Mau%20tanya%20jahit%20custom.">0812-9030-7569</a></dd></div>
     </dl>
     <div class="aksi" style="margin-bottom:0">
       <a class="tombol rute" href="https://www.google.com/maps/dir/?api=1&amp;destination=S%26Y%20VERMAK%20Kp.%20Peusar&amp;destination_place_id=ChIJd_xAadz9aS4R3GN-xGwOYmw"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-rute"/></svg>Buka rute di Google Maps</a>
@@ -230,6 +230,13 @@ footer{background:var(--tua);color:#dfe6fb;padding-block:32px;font-size:15px}
     const minta=()=>{antre=antre||requestAnimationFrame(hitung)};
     addEventListener('scroll',minta,{passive:true});addEventListener('resize',minta);hitung();
   }
+}
+</script>
+<script>
+{
+  // asal pengunjung dari alamat, misalnya ?dari=iklan, supaya toko tahu dari chat pertamanya
+  const asal={iklan:'iklan Google',ig:'Instagram',maps:'Google Maps'}[new URLSearchParams(location.search).get('dari')];
+  if(asal){const a=document.getElementById('wa');a.href=a.href.replace('website',encodeURIComponent(asal))}
 }
 </script>
 </body>
